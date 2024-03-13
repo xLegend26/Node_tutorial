@@ -65,5 +65,19 @@ PortNumbers:
     Our server needs its own port number, a very common port number is 3000 for local web development.
 
 
+Response Object
 
-Response object:
+Status Codes:
+    Response sattus codes, describe the type of response being sent to the browser and how successful the request was. 
+    There are many different status codes for loads of different scenrios:
+        1.200: OK
+        2.301: resource moved
+        3.404: not found
+        4.500: internal server error
+
+    Status codes are in certain ranges:
+    100: information responses
+    200: sucess codes
+    300: code for redirects
+    400: user or client errors
+    500: server errors codes
