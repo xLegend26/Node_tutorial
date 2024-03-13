@@ -1,5 +1,6 @@
 //first thing we have to do is require a core node module: the HTTP module
 
+const fs = require('fs');
 const http = require('http');
 
 //Now that we have this we can create the server
@@ -8,9 +9,31 @@ const http = require('http');
 //if we wanted to we can store this in a constant. Inside the CF we get access to two different objects: req and res, request and response. 
 
 //The req object is loaded with information about the request such as the URL that is being requested, the type of (GET or POST). We also get a response object which we use to actually send a response to the user in the browser.
+//The res object which is what we use to send a response to the browser. Atm we are not doing anything with it so the browser will get stuck waiting. 
+
+//The first step in creating a response is to formulate the response headers. For example what type of data we are sending back (Text, html, json,etc.). We can also set cookies with response headers.
 
 const server = http.createServer((req,res) => {
     console.log('request made!')
+    console.log(req.url,req.method);
+
+    //set header content type.
+    res.setHeader('Content-Type', 'text/html')
+    
+    //send an html file
+    fs.readFile('./views/index.html', (err,data) => {
+        if(err){
+            console.log(err);
+            res.end();
+        } else{
+            res.write(data);
+            res.end();
+
+            {/* if we had just one thing in to res.write we dont actually need 'res.write' it can just be added into end(), "res.end(data)"  */}
+
+        }
+    })
+  
 });
 
 //By itslef the server wont really do anything yet. To make it actively listen to request, to do that we have to envoke the listen() method.
@@ -24,3 +47,8 @@ server.listen(3000,'localhost',() => {
 //When you run server on node. It will return 'listening to request on port 3000'. Meaning that the server is actively running and listening for requests on port 3000.
 
 //If we were to type 'localhost:3000' in a browsers address bar. It would be stuck loading becauase it is wating for a response from the server. However we do see the request being made in console.
+
+//Everytime we make a change to a server-side file. If it is still running you won't see any changes until you restart the server file. So it has not picked up the code change.
+
+//The information about the url is going to be very helpful later, when we come to send some responses. because we want to send a different response depenent on the route. (/about= about page, / = index or homepage)
+
