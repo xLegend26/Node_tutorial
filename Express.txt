@@ -39,4 +39,30 @@ In this Course:
     
 
 
+Clients and Servers:
+    A GET request, happens when we type something into the browser. Its made everytime we go into a different webpage. Either by link or by entering in the address bar. We're sending a GET request to get a certain resource. 
+    In this case an HTML webpage. Get request happen via HTTP. 
+
+    Another type of request is a POST request. Which is normally used to send data to a server from a webform or something. 
+
+    In Node we actually right code to create a server and listen to request coming from the browser. This is different from PHP for example where we dont have to create the server manually and we have other tools that manage that for us.
+
+    In Node we manually create the server which lives on the back-end of our website. Its this server that listens to request from the browser and then decides what responses to send to the browsers.
+    
+    This lesson will focus on creating a local server on our computer using node which will be used to actively listen to requests and respond to them.
+
+
+LocalHost:
+    Localhost is like domain name in the web. But this one takes us to a loopback address (127.0.0.1).
+    This means that when we're connecting to the localhost domain. We are connecting back to our own computer. Which is acting like a host for our website. 
+    This is how we use our own computer as a host when developing websites.
+
+PortNumbers: 
+    A port number represents a specific channel, gateway, or port, on our computer that a certain bit a software or server that should communicate through. 
+    Multiple different apps use different port numbers to keep information seperate from one another.
+    You can think of port numbers like doors into your computer through which internet communication can be made to different programs.
+
+    Our server needs its own port number, a very common port number is 3000 for local web development.
+
+    
 
