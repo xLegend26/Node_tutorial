@@ -81,3 +81,9 @@ Status Codes:
     300: code for redirects
     400: user or client errors
     500: server errors codes
+
+
+
+Express:
+    Express is framework that helps us easiy manage out routing,request, server-side logic, and responses in a much more elegant way. It makes our code easier to read and update and extend.
+    We don't have to use express, but it saves us time, allows us to write cleaner code, and has some bonus features.
