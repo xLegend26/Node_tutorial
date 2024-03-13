@@ -1,0 +1,42 @@
+What is Node.js:
+
+Node allows us to run JS on a computers or the server-side.
+
+Node hooks in to the V8 engine. To add more functionality to JS.
+
+The extra functionality add the ability to:
+    Read and Write files
+    Connect to a Database
+    Act as a server for content
+
+These are all the things you'd expect a server-side language to do.
+
+What I'll learn:
+    The role of node on a website is basically to run JS on the back-end or server-side. Then we're going to be handling request coming in from a browser.
+    (For example: A user might visit the website on the browser now that browser is going to make a request to the server. The node server is gonna run some kind of JS to react to the request.
+    and it might communicate with a database, or files on the server. Then its going to formulate some kind of response and send it right back to the browser.
+    )
+
+    The response can be an HTML page with dynamic data embedded inside it, or maybe some css, an image file, etc.
+
+    The node server is running JS in the back-end to do all of this. Using node on a website is pretty much an alterantive now to other server-side language (python,ruby,PHP, etc.).
+
+    There are some benifits over using node over the others.
+        No need to lean an extra language for server
+        Can share code between front and backend
+        Massive community
+        Huge ammount of third-party packages and tools to help
+
+In this Course:
+    How to install Node.
+    How to read and write files on your computer or server.
+    How to create a server using Node.js to create a website.
+    How to create an Express app/ website
+    How to use MongoDB (a noSQL database). We're going to use this to store data and then create dynamic webpages.
+    How to use template engines to easily create HTML views.
+    Put everything together to make a simple blog site. 
+
+    
+
+
+

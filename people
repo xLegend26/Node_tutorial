@@ -1,0 +1,17 @@
+
+const people = ['Author','Ryu','mario','Luigi'];
+
+const ages = [20,25,30,35]
+
+console.log(people);
+
+//to manually export data or properties you use this line of code:
+{/* module.exports = people; */}
+
+//this resource is saying 'I want to export something manually from this file. An we set that equal to something. What ever it is equal to is what is going to be returned to the xyz value in modules.
+
+//if we wanted to export multiple things 'module.exports = ' can be any value so it could be equal to an empty object. Then we could export different properties on this object.
+
+module.exports = {
+    people,ages
+}
