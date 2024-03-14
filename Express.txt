@@ -115,4 +115,11 @@ Middleware:
             2. Create middleware for authentication checks
             3. Create middleware to parse JSON data sent from POST requests
             4. return 404 pages.
-            
+    
+    3 Party middleware:
+        Morgan is a third party middleware that does something similar to the custom middleware we made. There are loads of third party middleware. We can also use middleware shipped with express, to sever static files, like css files for out HTML pages.
+
+
+If we wanted to add static files to our project we can't just reference it from within the page. THe server protects all of our files by default from users in a browser. SO they can't just access any of our files whenever they want to. 
+To allows the browser access to something, we have to specify what files should be allowed to be accessed. In other words what files should be public. For this we can use some ready made middleware that comes with express.
+This is the static middleware.
