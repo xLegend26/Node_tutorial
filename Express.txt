@@ -87,3 +87,17 @@ Status Codes:
 Express:
     Express is framework that helps us easiy manage out routing,request, server-side logic, and responses in a much more elegant way. It makes our code easier to read and update and extend.
     We don't have to use express, but it saves us time, allows us to write cleaner code, and has some bonus features.
+
+
+
+EJS (view engine)
+    View Engines
+        Let us write HTML templates in an HTML syntax but allow to inject dynamic data and logic into them like, variables, if-checks, loops.
+We have to inject EJS into the app component. 
+
+    EJS Templates
+        Our view files live on the server and when we want to render one to the brower, that view file is passed in the EJS view engine. The engine looks for any kind of dynamic content,variables,loops, coditionals,etc.
+        Then when it finds those it figures out the resulting html card for those parts and in the end spits out a valid html page based on the template we wrote. Then the html page with the resulting data will be returned to the browser.
+        This whole proccess is called server side rendering.
+
+        
