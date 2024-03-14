@@ -101,3 +101,18 @@ We have to inject EJS into the app component.
         This whole proccess is called server side rendering.
 
         
+
+Middleware:
+    Middleware is basically a name for anycode that runs on the server between getting a request and sending a response.
+        The .use() method is generally used to run some middleware code. 
+        You can have more than one piece of middleware running on the server.
+        The functions that run in our get handlers are also essentially middleware. Middleware is just function or code which runs on the server bewteen the request coming in and the response going back to the browser.
+        The get handle which is also middleware. When a route matches a get handler fires the function. Inside the callback we send a response to the browser. Beyond the get handler request that was sent to the bowser
+        response. No other middleware is executed because a response was sent so we do carry down the list of middleware.
+
+        Asside from route handlers, there are many other things you can do with middleware,
+            1. Create a logger middleware function to log the details of every request coming into the server.
+            2. Create middleware for authentication checks
+            3. Create middleware to parse JSON data sent from POST requests
+            4. return 404 pages.
+            
