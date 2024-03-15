@@ -123,3 +123,35 @@ Middleware:
 If we wanted to add static files to our project we can't just reference it from within the page. THe server protects all of our files by default from users in a browser. SO they can't just access any of our files whenever they want to. 
 To allows the browser access to something, we have to specify what files should be allowed to be accessed. In other words what files should be public. For this we can use some ready made middleware that comes with express.
 This is the static middleware.
+
+
+
+
+MongoDB
+    To connect to a data base. You could connect using the plain mongodb api and package and could use the regular mongodb api. WE could use something called mongoose.
+
+Mongoose
+    Mongoose is an ODM library, and that is a Object Document Mapping library. This basically means is wraps the standard mongodb api and provides us with a much easier way to connect to and communicate with the database.
+    It does this by allowing us to create simple data models which have database query methods to create,get,delete,and update db documents.
+
+    The way mongodb and mongoose is to create schemas and models. This is similar to how we typically work with any data resource, we'd make a model to represent that data resource. 
+    In mongoose though we make  a schema first, the schema defines the strucuture of a datatype or document stored in a database collection, it describes what properties it should have the type of those properties, etc.
+
+    User Schema:
+    -name (string), required
+    -age (number),
+    -bio (string), required
+
+    Blog Schema:
+    -title (string), required
+    -snippet (string), required
+    -body (string), required
+
+    Our schema will define the strucuture of our blog documents, like the example in Blog. That will be the strucuture of documents stored in the database.
+
+    The next thing to do is to create a model based on the schema. The model is the thing that actually allows us to communicate with a particular database collection.
+
+    Mongoose is a third party package meaning we have to install it. 
+
+
+If we think about it we dont want the sever to listen to request until the connection to the DB has been made. The solution would be to put the listen into the promie connect fucntion. 
