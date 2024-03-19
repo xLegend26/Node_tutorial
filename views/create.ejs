@@ -6,7 +6,11 @@
 
   <div class="create-blog content">
     <h2>Create a Blog</h2>
-    <form>
+    
+    <!-- action attribute, basically gonan be a value to where we want to send this request to. The URL for this post request is going to be /blogs. method attribute referers to the method type-->
+    <form action="/blogs" method = "POST">
+      <!-- We want to send all this data to the body of the post requst. So we can access it in the server. To do that we need to add name attributes to the inpute fields. -->>
+
       <label for="title">Blog title:</label>
       <input type="text" id="title" name="title" required>
       <label for="snippet">Blog snippet:</label>
@@ -16,7 +20,7 @@
       <button>Submit</button>
     </form>
   </div>
-
+<!-- So that is all that is required so when we click the button it's going to send the post request. Now we have to handle it in the server.-->>
   <%- include('./partials/footer.ejs') %>
 </body>
 </html>

@@ -155,3 +155,31 @@ Mongoose
 
 
 If we think about it we dont want the sever to listen to request until the connection to the DB has been made. The solution would be to put the listen into the promie connect fucntion. 
+
+
+GET,POST, and DELETE requests
+
+    So far we've made only one type of request, a GET request. And we had handlers for those request, 'app.get'. These types of request are typically to get a resource from the server, whether it be JSON  data or a webpage.
+    But there are outher types of requests:
+
+    We can use the same route for different types of requests, because get request and post request can be handled differently from each other on the server.
+
+    A route item is needed to get a single blog item. (e.g. localhost:3000/blogs/:id     GET)
+
+    A route for a delete request would look like this : (localhost:3000/blogs/:id     DELETE)
+
+    A route for updating blogs would look like this (e.g. localhost:3000/blogs/:id     PUT)
+
+Types of requests:
+    GET - request data from the server
+    POST - request to create new data in our database (e.g. a new blog).  Typially when we have a web form and hit submit then we send a POST request to the server with that new data. And it can be added to the db.
+    DELETE - request to delete data (e.g. delte a blog).
+    PUT - request to update existing data. (e.g. update a blog).
+
+
+    POST requests
+    We need to fire a post request to the server with all the form data included in the post requst. Then on the server we can handle that post request, take all the data create a new instance of a blog documnet.
+    Using the blog model we created, add this data to the instance, thne finally save that documnet to the database.
+    
+    First thing we need to do is send a post request from the webform when we click submit (button). There are a couple of different ways to do this, Fetch API or some other async library from JS. 
+    Or we can do it directly from the webform itself. THis is the method we'll be using.   

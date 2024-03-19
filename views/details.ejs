@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+    <%- include("./partials/head.ejs") %>
+<body>
+    <%- include("./partials/nav.ejs") %>   
+    
+    <div class="details content">
+        <h2><%= blog.title %></h2>
+        <div class="content">
+            <p> <%= blog.body %> </p>
+        </div>
+        <!-- The data attribute, this is a special attribute in HTML where we can add out own custom attributes. (e.g. data-doc, data-(whatever we want to call the attribute). We set our data attribute equal to a value, which is the blog.id of the document. )-->
+            <a class="delete" data-doc="<%= blog._id %>">delete</a>
+            <!-- using the fetch API we are going to send a DELETE request to delete this document with this id.
+            When we click on this delete anchor we want to send a delete request to the server. We're going to do that on vanilla JS on the front-end. This is going to be running the in the browser. 
+            -->
+    </div>
+
+    <%- include('./partials/footer.ejs') %>
+
+    <script>
+        //We need a reference to the delete button. using the DOM model. 'a.delete' is the anchor with the class delete.
+        const trashcan = document.querySelector('a.delete');
+        //Now we need to add an event listener so we can detect when a user clicks on 'delete'. 'e' is the event object. Inside we want to use a delete request using the fetch API.
+        trashcan.addEventListener('click', (e) => {
+            //endpoint is where we are sending the request to. we make it equal to template string which is '`' back ticks. "${trashcan.dataset.doc}" is the ID of the blog. We are refering to the data attribute.
+            const endpoint = `/blogs/${trashcan.dataset.doc}`;
+
+            //fetch API first argument is the endpoint for the request. The second argument is an object, this is like an options object for the fetch API for what type of request we're going to send, etc. Fetch() is a asynch fucntion.
+            fetch(endpoint,{
+                method:"DELETE"
+            }).then((response) => {
+                response.json()
+                .then(data => {
+                    //to redirect on the front-end
+                    window.location.href = data.redirect;
+                })
+            })
+            .catch((error) => {
+                console.log(error);
+            })
+        })
+    </script>
+</body>
+</html>
