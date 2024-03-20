@@ -183,3 +183,35 @@ Types of requests:
     
     First thing we need to do is send a post request from the webform when we click submit (button). There are a couple of different ways to do this, Fetch API or some other async library from JS. 
     Or we can do it directly from the webform itself. THis is the method we'll be using.   
+
+
+Route Parameters
+    Are the part of a route that are variable or can change. (e.g. localhost:3000/blogs/:id) where id is the variable that can change.
+     localhost:3000/blogs/:id
+        localhost:3000/blogs/12345
+        localhost:3000/blogs/50
+        localhost:3000/blogs/hello
+
+We want to be able to extract the variable, to see if its an ID. Then query the database for the document with that ID and send it back to the user.
+So we need way to extract route parameter from a url so we can use it. 
+
+
+Express Router
+    The express router is something that comes fully baked in express. We can use it to manage our routes more efficiently and more tideley as well. Especially as the size of the project grows and grows.
+    We use the express router to split our route into different files and mange them in small groups of routes that belong together and makes the app more modular. It also becomes easier to update those 
+    different parts of the app later on. Meaning we dont have to have everything justified in one big messy file. 
+
+    It allows us to extract the routes into a different file. Create a mini app then use those routes in our app when we use app.use(blogRoutes)
+
+
+MVC
+    Stands for Model,View,Control
+        Views are where we make out html template, that our user will see. 
+        Models is how we decribe our data strucutre and we use them to interact with the database.
+
+        Controllers will form the link between our models and our views. They're like our middle men that use models to get data and pass that data into a view.
+        We've done this directly in our route handlers. But the idea of using controllers is that we just extract those handler functions into a seperate controller file. Then we can just reference those controller functions in our routes file.
+        We dont have to do this, but we do this just to make our code easier to manage and to understand. Just splitting our code into different areas, of files and then each area of file has its own job to do. 
+
+        A route file matches incoming requests and passes those requsts to the correct controller fucntions. A controller communicates with the appropriate model to get data into a view. And then the view then renders that data into it's template and get's sent to the browser.
+        So all we are going to do is extract all the different handler functions from the routes. Then place them into a seperate controller file. Then we can just refeerence those controller functions from the route file. 
